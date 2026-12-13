@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PictureMap</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PictureMap">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PictureMap</h1>
+  <label class="btn primary">+ Photos
+    <input id="file" type="file" accept="image/*" multiple hidden>
+  </label>
+  <button id="exportBtn" class="btn" disabled>Export</button>
+</header>
+
+<main>
+  <canvas id="map"></canvas>
+  <div id="hint" hidden></div>
+  <div id="zoom">
+    <button id="zin" aria-label="Zoom in">+</button>
+    <button id="zout" aria-label="Zoom out">−</button>
+  </div>
+  <div id="attr">© OpenStreetMap contributors</div>
+</main>
+
+<section id="sheet">
+  <div id="empty">Add photos with GPS data to see them on the map.</div>
+  <ul id="list"></ul>
+</section>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlgbar">
+    <strong>Export</strong>
+    <button class="btn">Close</button>
+  </form>
+  <img id="preview" alt="Exported map">
+  <textarea id="coords" readonly rows="6"></textarea>
+  <div class="row">
+    <button id="copy" class="btn primary">Copy coordinates</button>
+    <button id="save" class="btn">Save / share image</button>
+  </div>
+</dialog>
+
+<script src="exif.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
